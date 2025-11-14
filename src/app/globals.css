@@ -1,26 +1,52 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Tailwind v4: define your design tokens in @theme */
+@theme {
+  --color-vintage-dark: #222831;
+  --color-vintage-gray: #393E46;
+  --color-vintage-tan: #948979;
+  --color-vintage-cream: #DFD0B8;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  /* universal border color using your theme token */
+  * {
+    border-color: var(--color-vintage-gray);
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    background-color: var(--color-vintage-dark);
+    color: var(--color-vintage-cream);
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  html {
+    scroll-behavior: smooth;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .vintage-paper {
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        rgba(57, 62, 70, 0.03) 0px,
+        rgba(57, 62, 70, 0.03) 1px,
+        transparent 1px,
+        transparent 2px
+      );
+  }
+
+  .text-shadow-vintage {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  .card-hover {
+    transition: all 0.3s ease;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(148, 137, 121, 0.3);
+  }
 }
