@@ -48,7 +48,7 @@ export function About() {
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div className="space-y-6">
             <p className="text-lg text-vintage-cream/90 leading-relaxed">
-              I'm a passionate developer with 5+ years of experience building elegant
+              I'm a passionate developer with 3+ years of experience building elegant
               web applications. I specialize in creating seamless user experiences with
               clean, efficient code.
             </p>

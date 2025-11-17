@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ChevronDown } from "lucide-react";
 
@@ -8,10 +8,13 @@ export function Hero() {
   const heroRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const subtitleRef = useRef<HTMLParagraphElement>(null);
+  const [animationComplete, setAnimationComplete] = useState(false);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline();
+      const tl = gsap.timeline({
+        onComplete: () => setAnimationComplete(true)
+      });
       
       tl.from(titleRef.current, {
         opacity: 0,
@@ -25,13 +28,20 @@ export function Hero() {
         duration: 0.8,
         ease: "power3.out",
       }, "-=0.5")
-      .from(".hero-button", {
-        opacity: 0,
-        y: 20,
-        duration: 0.6,
-        stagger: 0.2,
-        ease: "power3.out",
-      }, "-=0.4");
+      .fromTo(".hero-button", 
+        {
+          opacity: 0,
+          y: 20,
+        },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          stagger: 0.2,
+          ease: "power3.out",
+        }, 
+        "-=0.4"
+      );
 
       // Floating animation for decorative elements
       gsap.to(".float", {
@@ -61,7 +71,7 @@ export function Hero() {
           ref={titleRef}
           className="text-5xl md:text-7xl lg:text-8xl font-serif font-bold mb-6 text-vintage-cream text-shadow-vintage"
         >
-          Your Name
+          Vito Rizki
         </h1>
         <p
           ref={subtitleRef}
@@ -69,7 +79,7 @@ export function Hero() {
         >
           Full-Stack Developer & Designer
         </p>
-        <p className="text-lg text-vintage-cream/80 max-w-2xl mx-auto mb-12">
+        <p className="text-lg text-vintage-cream/80 max-w-2xl mx-auto mb-14">
           Crafting beautiful, timeless web experiences with modern technology
         </p>
         
@@ -77,12 +87,20 @@ export function Hero() {
           <button
             className="hero-button px-8 py-3 bg-vintage-tan text-vintage-dark rounded-md font-serif font-semibold hover:bg-vintage-tan/90 transition-all"
             onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })}
+            style={{ 
+              opacity: animationComplete ? 1 : undefined,
+              visibility: animationComplete ? 'visible' : undefined 
+            }}
           >
             View My Work
           </button>
           <button
             className="hero-button px-8 py-3 border-2 border-vintage-tan text-vintage-cream rounded-md font-serif font-semibold hover:bg-vintage-tan/10 transition-all"
             onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
+            style={{ 
+              opacity: animationComplete ? 1 : undefined,
+              visibility: animationComplete ? 'visible' : undefined 
+            }}
           >
             Get In Touch
           </button>
@@ -90,7 +108,7 @@ export function Hero() {
 
         <button
           onClick={() => document.getElementById("about")?.scrollIntoView({ behavior: "smooth" })}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 text-vintage-tan animate-bounce"
+          className="my-4 x-6 absolute bottom-10 left-1/2 -translate-x-1/2 text-vintage-tan animate-bounce"
         >
           <ChevronDown size={32} />
         </button>

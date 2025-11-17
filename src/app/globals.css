@@ -2,10 +2,17 @@
 
 /* Tailwind v4: define your design tokens in @theme */
 @theme {
+  /* Define colors that can be used with bg-, text-, border- prefixes */
   --color-vintage-dark: #222831;
   --color-vintage-gray: #393E46;
   --color-vintage-tan: #948979;
   --color-vintage-cream: #DFD0B8;
+  
+  /* Also define with opacity support */
+  --color-vintage-dark-rgb: 34 40 49;
+  --color-vintage-gray-rgb: 57 62 70;
+  --color-vintage-tan-rgb: 148 137 121;
+  --color-vintage-cream-rgb: 223 208 184;
 }
 
 @layer base {
@@ -22,6 +29,18 @@
 
   html {
     scroll-behavior: smooth;
+  }
+
+  /* Ensure navigation is always visible and on top */
+  nav {
+    opacity: 1 !important;
+    visibility: visible !important;
+    z-index: 9999 !important;
+  }
+
+  nav button {
+    opacity: 1 !important;
+    visibility: visible !important;
   }
 }
 
@@ -49,4 +68,52 @@
     transform: translateY(-8px);
     box-shadow: 0 20px 40px rgba(148, 137, 121, 0.3);
   }
+
+  /* Ensure vintage colors work with Tailwind utilities */
+  .bg-vintage-dark { background-color: var(--color-vintage-dark); }
+  .bg-vintage-gray { background-color: var(--color-vintage-gray); }
+  .bg-vintage-tan { background-color: var(--color-vintage-tan); }
+  .bg-vintage-cream { background-color: var(--color-vintage-cream); }
+  
+  .text-vintage-dark { color: var(--color-vintage-dark); }
+  .text-vintage-gray { color: var(--color-vintage-gray); }
+  .text-vintage-tan { color: var(--color-vintage-tan); }
+  .text-vintage-cream { color: var(--color-vintage-cream); }
+  
+  .border-vintage-dark { border-color: var(--color-vintage-dark); }
+  .border-vintage-gray { border-color: var(--color-vintage-gray); }
+  .border-vintage-tan { border-color: var(--color-vintage-tan); }
+  .border-vintage-cream { border-color: var(--color-vintage-cream); }
+
+  /* Opacity variants */
+  .bg-vintage-dark\/95 { background-color: rgb(var(--color-vintage-dark-rgb) / 0.95); }
+  .bg-vintage-dark\/90 { background-color: rgb(var(--color-vintage-dark-rgb) / 0.90); }
+  .bg-vintage-dark\/80 { background-color: rgb(var(--color-vintage-dark-rgb) / 0.80); }
+  .bg-vintage-gray\/30 { background-color: rgb(var(--color-vintage-gray-rgb) / 0.30); }
+  .bg-vintage-gray\/20 { background-color: rgb(var(--color-vintage-gray-rgb) / 0.20); }
+  .bg-vintage-tan\/90 { background-color: rgb(var(--color-vintage-tan-rgb) / 0.90); }
+  .bg-vintage-tan\/80 { background-color: rgb(var(--color-vintage-tan-rgb) / 0.80); }
+  .bg-vintage-tan\/10 { background-color: rgb(var(--color-vintage-tan-rgb) / 0.10); }
+  
+  .text-vintage-cream\/90 { color: rgb(var(--color-vintage-cream-rgb) / 0.90); }
+  .text-vintage-cream\/80 { color: rgb(var(--color-vintage-cream-rgb) / 0.80); }
+  .text-vintage-cream\/70 { color: rgb(var(--color-vintage-cream-rgb) / 0.70); }
+  .text-vintage-cream\/60 { color: rgb(var(--color-vintage-cream-rgb) / 0.60); }
+  .text-vintage-tan\/80 { color: rgb(var(--color-vintage-tan-rgb) / 0.80); }
+  
+  .border-vintage-tan\/20 { border-color: rgb(var(--color-vintage-tan-rgb) / 0.20); }
+  .border-vintage-gray\/30 { border-color: rgb(var(--color-vintage-gray-rgb) / 0.30); }
+  .border-vintage-cream\/30 { border-color: rgb(var(--color-vintage-cream-rgb) / 0.30); }
+
+  /* Hover states */
+  .hover\:bg-vintage-tan:hover { background-color: var(--color-vintage-tan); }
+  .hover\:bg-vintage-tan\/90:hover { background-color: rgb(var(--color-vintage-tan-rgb) / 0.90); }
+  .hover\:bg-vintage-tan\/80:hover { background-color: rgb(var(--color-vintage-tan-rgb) / 0.80); }
+  .hover\:bg-vintage-tan\/10:hover { background-color: rgb(var(--color-vintage-tan-rgb) / 0.10); }
+  .hover\:bg-vintage-gray:hover { background-color: var(--color-vintage-gray); }
+  
+  .hover\:text-vintage-tan:hover { color: var(--color-vintage-tan); }
+  .hover\:text-vintage-tan\/80:hover { color: rgb(var(--color-vintage-tan-rgb) / 0.80); }
+  .hover\:text-vintage-dark:hover { color: var(--color-vintage-dark); }
+  .hover\:text-vintage-cream:hover { color: var(--color-vintage-cream); }
 }

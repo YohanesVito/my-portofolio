@@ -20,8 +20,11 @@ export default function Home() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Smooth reveal animations for sections
+      // Smooth reveal animations for sections (excluding navigation)
       gsap.utils.toArray<HTMLElement>(".section").forEach((section) => {
+        // Skip if this is the navigation
+        if (section.tagName === 'NAV') return;
+        
         gsap.from(section, {
           opacity: 0,
           y: 50,
@@ -53,14 +56,16 @@ export default function Home() {
   }, []);
 
   return (
-    <main ref={mainRef} className="relative">
+    <>
       <Navigation />
-      <Hero />
-      <About />
-      <Projects />
-      <Services />
-      <Contact />
-      <Footer />
-    </main>
+      <main ref={mainRef} className="relative">
+        <Hero />
+        <About />
+        <Projects />
+        <Services />
+        <Contact />
+        <Footer />
+      </main>
+    </>
   );
 }

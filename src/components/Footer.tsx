@@ -38,13 +38,13 @@ export function Footer() {
             <h3 className="text-xl font-serif font-bold text-vintage-tan mb-4">
               Get In Touch
             </h3>
-            <p className="text-vintage-cream/70 mb-2">your@email.com</p>
+            <p className="text-vintage-cream/70 mb-2">vitorizki37@email.com</p>
             <p className="text-vintage-cream/70">Available for freelance work</p>
           </div>
         </div>
         
         <div className="border-t border-vintage-gray pt-8 text-center text-vintage-cream/60">
-          <p className="font-serif">© 2024 Your Name. All rights reserved.</p>
+          <p className="font-serif">© 2024 Vito Rizki. All rights reserved.</p>
         </div>
       </div>
     </footer>

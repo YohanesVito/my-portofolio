@@ -41,13 +41,13 @@ export function Contact() {
           
           <div className="flex gap-6 justify-center mb-12">
             <a
-              href="mailto:your@email.com"
+              href="mailto:vitorizki37@email.com"
               className="p-4 bg-vintage-gray border-2 border-vintage-tan rounded-full hover:bg-vintage-tan hover:text-vintage-dark transition-all"
             >
               <Mail size={24} />
             </a>
             <a
-              href="https://github.com"
+              href="https://github.com/YohanesVito"
               target="_blank"
               rel="noopener noreferrer"
               className="p-4 bg-vintage-gray border-2 border-vintage-tan rounded-full hover:bg-vintage-tan hover:text-vintage-dark transition-all"
@@ -55,7 +55,7 @@ export function Contact() {
               <Github size={24} />
             </a>
             <a
-              href="https://linkedin.com"
+              href="https://linkedin.com/in/yohanes-vito-rizki-darujati-218b3a1b9"
               target="_blank"
               rel="noopener noreferrer"
               className="p-4 bg-vintage-gray border-2 border-vintage-tan rounded-full hover:bg-vintage-tan hover:text-vintage-dark transition-all"
@@ -63,7 +63,7 @@ export function Contact() {
               <Linkedin size={24} />
             </a>
             <a
-              href="https://twitter.com"
+              href="https://x.com/vitodarujati"
               target="_blank"
               rel="noopener noreferrer"
               className="p-4 bg-vintage-gray border-2 border-vintage-tan rounded-full hover:bg-vintage-tan hover:text-vintage-dark transition-all"

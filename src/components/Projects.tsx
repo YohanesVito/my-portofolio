@@ -26,10 +26,10 @@ export function Projects() {
 
   const projects = [
     {
-      title: "E-Commerce Platform",
-      description: "Full-stack e-commerce solution with payment integration and admin dashboard",
-      tech: ["Next.js", "Node.js", "Stripe", "PostgreSQL"],
-      link: "#",
+      title: "SynauLearn",
+      description: "Microlearning platform that turns complex blockchain education into a simple, gamified mobile experience",
+      tech: ["Next.js", "Solidity", "Supabase", "PostgreSQL"],
+      link: "https://farcaster.xyz/miniapps/rmyjRyYzTZ8a/synaulearn",
     },
     {
       title: "SaaS Dashboard",
