@@ -1,22 +1,19 @@
 @import "tailwindcss";
 
-/* Tailwind v4: define your design tokens in @theme */
 @theme {
-  /* Define colors that can be used with bg-, text-, border- prefixes */
+  /* Vintage palette - utilities (bg-/text-/border- + opacity) auto-generated from these */
   --color-vintage-dark: #222831;
-  --color-vintage-gray: #393E46;
+  --color-vintage-gray: #393e46;
   --color-vintage-tan: #948979;
-  --color-vintage-cream: #DFD0B8;
-  
-  /* Also define with opacity support */
-  --color-vintage-dark-rgb: 34 40 49;
-  --color-vintage-gray-rgb: 57 62 70;
-  --color-vintage-tan-rgb: 148 137 121;
-  --color-vintage-cream-rgb: 223 208 184;
+  --color-vintage-cream: #dfd0b8;
+
+  /* Typography: serif display + sans body + mono labels */
+  --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 @layer base {
-  /* universal border color using your theme token */
   * {
     border-color: var(--color-vintage-gray);
   }
@@ -24,96 +21,100 @@
   body {
     background-color: var(--color-vintage-dark);
     color: var(--color-vintage-cream);
+    font-family: var(--font-sans);
     font-feature-settings: "rlig" 1, "calt" 1;
   }
 
-  html {
-    scroll-behavior: smooth;
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.02em;
   }
 
-  /* Ensure navigation is always visible and on top */
-  nav {
-    opacity: 1 !important;
-    visibility: visible !important;
-    z-index: 9999 !important;
+  *::selection {
+    background: var(--color-vintage-tan);
+    color: var(--color-vintage-dark);
   }
 
-  nav button {
-    opacity: 1 !important;
-    visibility: visible !important;
+  /* Lenis smooth scroll */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  /* Custom cursor: hide native pointer on fine-pointer devices */
+  @media (hover: hover) and (pointer: fine) {
+    *,
+    *::before,
+    *::after {
+      cursor: none !important;
+    }
   }
 }
 
 @layer utilities {
   .vintage-paper {
-    background-image:
-      repeating-linear-gradient(
-        0deg,
-        rgba(57, 62, 70, 0.03) 0px,
-        rgba(57, 62, 70, 0.03) 1px,
-        transparent 1px,
-        transparent 2px
-      );
+    background-image: repeating-linear-gradient(
+      0deg,
+      rgba(57, 62, 70, 0.03) 0px,
+      rgba(57, 62, 70, 0.03) 1px,
+      transparent 1px,
+      transparent 2px
+    );
   }
 
   .text-shadow-vintage {
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
   }
 
-  .card-hover {
-    transition: all 0.3s ease;
+  /* Film grain overlay */
+  .grain {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    pointer-events: none;
+    opacity: 0.07;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+    animation: grain 0.4s steps(1) infinite;
   }
 
-  .card-hover:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 20px 40px rgba(148, 137, 121, 0.3);
+  @keyframes grain {
+    0% { background-position: 0 0; }
+    25% { background-position: -5% 10%; }
+    50% { background-position: 10% -5%; }
+    75% { background-position: -10% 5%; }
+    100% { background-position: 5% -10%; }
   }
 
-  /* Ensure vintage colors work with Tailwind utilities */
-  .bg-vintage-dark { background-color: var(--color-vintage-dark); }
-  .bg-vintage-gray { background-color: var(--color-vintage-gray); }
-  .bg-vintage-tan { background-color: var(--color-vintage-tan); }
-  .bg-vintage-cream { background-color: var(--color-vintage-cream); }
-  
-  .text-vintage-dark { color: var(--color-vintage-dark); }
-  .text-vintage-gray { color: var(--color-vintage-gray); }
-  .text-vintage-tan { color: var(--color-vintage-tan); }
-  .text-vintage-cream { color: var(--color-vintage-cream); }
-  
-  .border-vintage-dark { border-color: var(--color-vintage-dark); }
-  .border-vintage-gray { border-color: var(--color-vintage-gray); }
-  .border-vintage-tan { border-color: var(--color-vintage-tan); }
-  .border-vintage-cream { border-color: var(--color-vintage-cream); }
+  /* Custom cursor dot */
+  .cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 20px;
+    height: 20px;
+    border-radius: 9999px;
+    background: var(--color-vintage-cream);
+    mix-blend-mode: difference;
+    pointer-events: none;
+    z-index: 9999;
+  }
 
-  /* Opacity variants */
-  .bg-vintage-dark\/95 { background-color: rgb(var(--color-vintage-dark-rgb) / 0.95); }
-  .bg-vintage-dark\/90 { background-color: rgb(var(--color-vintage-dark-rgb) / 0.90); }
-  .bg-vintage-dark\/80 { background-color: rgb(var(--color-vintage-dark-rgb) / 0.80); }
-  .bg-vintage-gray\/30 { background-color: rgb(var(--color-vintage-gray-rgb) / 0.30); }
-  .bg-vintage-gray\/20 { background-color: rgb(var(--color-vintage-gray-rgb) / 0.20); }
-  .bg-vintage-tan\/90 { background-color: rgb(var(--color-vintage-tan-rgb) / 0.90); }
-  .bg-vintage-tan\/80 { background-color: rgb(var(--color-vintage-tan-rgb) / 0.80); }
-  .bg-vintage-tan\/10 { background-color: rgb(var(--color-vintage-tan-rgb) / 0.10); }
-  
-  .text-vintage-cream\/90 { color: rgb(var(--color-vintage-cream-rgb) / 0.90); }
-  .text-vintage-cream\/80 { color: rgb(var(--color-vintage-cream-rgb) / 0.80); }
-  .text-vintage-cream\/70 { color: rgb(var(--color-vintage-cream-rgb) / 0.70); }
-  .text-vintage-cream\/60 { color: rgb(var(--color-vintage-cream-rgb) / 0.60); }
-  .text-vintage-tan\/80 { color: rgb(var(--color-vintage-tan-rgb) / 0.80); }
-  
-  .border-vintage-tan\/20 { border-color: rgb(var(--color-vintage-tan-rgb) / 0.20); }
-  .border-vintage-gray\/30 { border-color: rgb(var(--color-vintage-gray-rgb) / 0.30); }
-  .border-vintage-cream\/30 { border-color: rgb(var(--color-vintage-cream-rgb) / 0.30); }
-
-  /* Hover states */
-  .hover\:bg-vintage-tan:hover { background-color: var(--color-vintage-tan); }
-  .hover\:bg-vintage-tan\/90:hover { background-color: rgb(var(--color-vintage-tan-rgb) / 0.90); }
-  .hover\:bg-vintage-tan\/80:hover { background-color: rgb(var(--color-vintage-tan-rgb) / 0.80); }
-  .hover\:bg-vintage-tan\/10:hover { background-color: rgb(var(--color-vintage-tan-rgb) / 0.10); }
-  .hover\:bg-vintage-gray:hover { background-color: var(--color-vintage-gray); }
-  
-  .hover\:text-vintage-tan:hover { color: var(--color-vintage-tan); }
-  .hover\:text-vintage-tan\/80:hover { color: rgb(var(--color-vintage-tan-rgb) / 0.80); }
-  .hover\:text-vintage-dark:hover { color: var(--color-vintage-dark); }
-  .hover\:text-vintage-cream:hover { color: var(--color-vintage-cream); }
+  @media (prefers-reduced-motion: reduce) {
+    .grain {
+      animation: none;
+    }
+  }
 }

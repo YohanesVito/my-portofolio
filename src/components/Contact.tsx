@@ -1,82 +1,76 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
+import { motion } from "motion/react";
 import { Mail, Github, Linkedin, Twitter } from "lucide-react";
+import { RevealText } from "./RevealText";
+
+const socials = [
+  { icon: Mail, href: "mailto:vitorizki37@gmail.com", label: "Email" },
+  { icon: Github, href: "https://github.com/YohanesVito", label: "GitHub" },
+  {
+    icon: Linkedin,
+    href: "https://linkedin.com/in/yohanes-vito-rizki-darujati-218b3a1b9",
+    label: "LinkedIn",
+  },
+  { icon: Twitter, href: "https://x.com/vitodarujati", label: "X" },
+];
 
 export function Contact() {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from(".contact-content > *", {
-        opacity: 0,
-        y: 30,
-        duration: 0.6,
-        stagger: 0.2,
-        scrollTrigger: {
-          trigger: ".contact-content",
-          start: "top 80%",
-        },
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
     <section
       id="contact"
-      ref={sectionRef}
-      className="section min-h-screen flex items-center py-20 vintage-paper"
+      className="section flex min-h-screen items-center py-24 vintage-paper"
     >
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center w-full">
-        <div className="contact-content">
-          <h2 className="text-4xl md:text-6xl font-serif font-bold mb-6 text-vintage-tan text-shadow-vintage">
-            Let's Work Together
-          </h2>
-          <p className="text-xl text-vintage-cream/90 mb-12 font-serif italic">
-            Have a project in mind? Let's create something timeless together.
-          </p>
-          
-          <div className="flex gap-6 justify-center mb-12">
-            <a
-              href="mailto:vitorizki37@email.com"
-              className="p-4 bg-vintage-gray border-2 border-vintage-tan rounded-full hover:bg-vintage-tan hover:text-vintage-dark transition-all"
-            >
-              <Mail size={24} />
-            </a>
-            <a
-              href="https://github.com/YohanesVito"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-4 bg-vintage-gray border-2 border-vintage-tan rounded-full hover:bg-vintage-tan hover:text-vintage-dark transition-all"
-            >
-              <Github size={24} />
-            </a>
-            <a
-              href="https://linkedin.com/in/yohanes-vito-rizki-darujati-218b3a1b9"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-4 bg-vintage-gray border-2 border-vintage-tan rounded-full hover:bg-vintage-tan hover:text-vintage-dark transition-all"
-            >
-              <Linkedin size={24} />
-            </a>
-            <a
-              href="https://x.com/vitodarujati"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-4 bg-vintage-gray border-2 border-vintage-tan rounded-full hover:bg-vintage-tan hover:text-vintage-dark transition-all"
-            >
-              <Twitter size={24} />
-            </a>
-          </div>
-          
-          <button className="px-8 py-3 bg-vintage-tan text-vintage-dark rounded-md font-serif font-semibold hover:bg-vintage-tan/90 transition-all inline-flex items-center gap-2">
-            <Mail size={20} />
-            Contact Me
-          </button>
+      <div className="mx-auto w-full max-w-3xl px-6 text-center">
+        <div className="mb-4 font-mono text-xs uppercase tracking-[0.3em] text-vintage-tan">
+          05 / Contact
         </div>
+        <h2 className="mb-6 text-4xl font-bold text-vintage-cream text-shadow-vintage md:text-7xl">
+          <RevealText text="Let's Work Together" className="justify-center" />
+        </h2>
+
+        <motion.p
+          className="mx-auto mb-12 max-w-xl font-serif text-xl italic text-vintage-cream/90"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+        >
+          Got a product, a contract, or a prototype to build? Let&apos;s talk.
+        </motion.p>
+
+        <motion.div
+          className="mb-12 flex justify-center gap-6"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.3 }}
+        >
+          {socials.map((social) => (
+            <motion.a
+              key={social.label}
+              href={social.href}
+              target={social.href.startsWith("http") ? "_blank" : undefined}
+              rel="noopener noreferrer"
+              aria-label={social.label}
+              whileHover={{ y: -6, scale: 1.05 }}
+              className="rounded-full border-2 border-vintage-tan bg-vintage-gray p-4 text-vintage-cream transition-colors hover:bg-vintage-tan hover:text-vintage-dark"
+            >
+              <social.icon size={24} />
+            </motion.a>
+          ))}
+        </motion.div>
+
+        <motion.a
+          href="mailto:vitorizki37@gmail.com"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.4 }}
+          className="inline-flex items-center gap-2 rounded-md bg-vintage-tan px-8 py-3 font-mono text-sm font-semibold uppercase tracking-widest text-vintage-dark transition-colors hover:bg-vintage-tan/90"
+        >
+          <Mail size={18} /> Contact Me
+        </motion.a>
       </div>
     </section>
   );

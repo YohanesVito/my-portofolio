@@ -1,31 +1,41 @@
+"use client";
+
+import { useLenis } from "lenis/react";
+import { Marquee } from "./Marquee";
+import { VisitorCounter } from "./VisitorCounter";
+
 export function Footer() {
+  const lenis = useLenis();
+  const links = ["About", "Projects", "Services", "Contact"];
+
   return (
-    <footer className="border-t border-vintage-gray py-12 bg-vintage-dark">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid md:grid-cols-3 gap-8 mb-8">
+    <footer className="border-t border-vintage-gray bg-vintage-dark">
+      <Marquee
+        items={["Available for work", "Let's build something", "Say hello"]}
+        duration={30}
+      />
+
+      <div className="mx-auto max-w-7xl px-6 py-12">
+        <div className="mb-8 grid gap-8 md:grid-cols-3">
           <div>
-            <h3 className="text-xl font-serif font-bold text-vintage-tan mb-4">
-              Portfolio
+            <h3 className="mb-4 font-serif text-xl font-bold text-vintage-tan">
+              Yohanes Vito
             </h3>
             <p className="text-vintage-cream/70">
-              Crafting beautiful web experiences with modern technology and timeless design.
+              Software engineer building across web, mobile, and on-chain.
             </p>
           </div>
-          
+
           <div>
-            <h3 className="text-xl font-serif font-bold text-vintage-tan mb-4">
+            <h3 className="mb-4 font-serif text-xl font-bold text-vintage-tan">
               Quick Links
             </h3>
             <ul className="space-y-2">
-              {["About", "Projects", "Services", "Contact"].map((item) => (
+              {links.map((item) => (
                 <li key={item}>
                   <button
-                    onClick={() =>
-                      document
-                        .getElementById(item.toLowerCase())
-                        ?.scrollIntoView({ behavior: "smooth" })
-                    }
-                    className="text-vintage-cream/70 hover:text-vintage-tan transition-colors"
+                    onClick={() => lenis?.scrollTo(`#${item.toLowerCase()}`)}
+                    className="text-vintage-cream/70 transition-colors hover:text-vintage-tan"
                   >
                     {item}
                   </button>
@@ -33,18 +43,19 @@ export function Footer() {
               ))}
             </ul>
           </div>
-          
+
           <div>
-            <h3 className="text-xl font-serif font-bold text-vintage-tan mb-4">
+            <h3 className="mb-4 font-serif text-xl font-bold text-vintage-tan">
               Get In Touch
             </h3>
-            <p className="text-vintage-cream/70 mb-2">vitorizki37@email.com</p>
+            <p className="mb-2 text-vintage-cream/70">vitorizki37@gmail.com</p>
             <p className="text-vintage-cream/70">Available for freelance work</p>
           </div>
         </div>
-        
-        <div className="border-t border-vintage-gray pt-8 text-center text-vintage-cream/60">
-          <p className="font-serif">© 2024 Vito Rizki. All rights reserved.</p>
+
+        <div className="flex flex-col items-center gap-4 border-t border-vintage-gray pt-8 font-mono text-xs uppercase tracking-widest text-vintage-cream/60 sm:flex-row sm:justify-between">
+          <span>© 2025 Yohanes Vito. All rights reserved.</span>
+          <VisitorCounter />
         </div>
       </div>
     </footer>
