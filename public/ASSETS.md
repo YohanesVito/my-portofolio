@@ -24,6 +24,7 @@ point the data at it (or match the filename exactly).
 - [ ] `public/projects/strukku.jpg` — live: strukku.vercel.app
 
 ### Mobile
+- [x] `public/projects/tactura.png` — App Store screenshot
 - [ ] `public/projects/inker.jpg`
 - [ ] `public/projects/nomi.jpg`
 - [ ] `public/projects/remixstocks.jpg` — private

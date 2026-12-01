@@ -13,6 +13,8 @@ function linkLabel(url: string): string {
   if (url.includes("github.com")) return "Code";
   if (url.includes("docs.google") || url.includes("drive.google")) return "Read";
   if (url.includes("testflight.apple.com")) return "TestFlight";
+  if (url.includes("apps.apple.com")) return "App Store";
+  if (url.includes("instagram.com")) return "Instagram";
   return "Live";
 }
 
@@ -123,9 +125,9 @@ export function Projects() {
                       ))}
                     </div>
 
-                    {(project.link || project.repo) && (
+                    {(project.link || project.repo || project.instagram) && (
                       <div className="mt-5 flex flex-wrap gap-2">
-                        {[project.link, project.repo]
+                        {[project.link, project.repo, project.instagram]
                           .filter(Boolean)
                           .map((url) => (
                             <a

@@ -18,6 +18,7 @@ export type Project = {
   link: string;
   /** Optional source repo; renders a separate "Code" chip alongside the primary link. */
   repo?: string;
+  instagram?: string;
   /** Drop a real screenshot at this path in /public to replace the generated placeholder. */
   image: string;
   /** Hackathons / programmes this was submitted to. */
@@ -182,6 +183,15 @@ export const projects: Project[] = [
   },
 
   // Mobile
+  {
+    title: "Tactura",
+    description: "Project details coming soon.",
+    tech: [],
+    category: "Mobile",
+    link: "https://apps.apple.com/id/app/tactura/id6802478241",
+    instagram: "https://www.instagram.com/tactura.app/",
+    image: "/projects/tactura.png",
+  },
   {
     title: "Inker",
     description:
